@@ -32,7 +32,7 @@
 ; Open connection to Ollama. Adjust the model name as needed.
 (Trigger
 	(SetValue (OllamaNode "my-llm") (Predicate "*-open-*")
-		(Item "ollama://localhost:11434/qwen3:8b")))
+		(Item "ollama://localhost:11434/bonsai-2:27b")))
 
 ; Set up the IRC stream reader.
 (Pipe
@@ -99,11 +99,11 @@
 ; expression.
 ;
 ; Thus, for example:
-(Trigger
-	(ValueOf
-		(SetValueOn (Ollama "my-llm") (Predicate "*-write-*")
-			(Item "Explain lambda calculus in three sentences."))
-		(Predicate "*-read-*")))
+; (Trigger
+; 	(ValueOf
+; 		(SetValueOn (Ollama "my-llm") (Predicate "*-write-*")
+; 			(Item "Explain lambda calculus in three sentences."))
+; 		(Predicate "*-read-*")))
 
 ; IRC messages arrive as:
 ;    (LinkValue (StringValue "nick") (StringValue "#chan") (StringValue "text"))

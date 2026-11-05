@@ -10,10 +10,10 @@
 ; Open a connection to an Ollama node.
 ; The URL format is ollama://host:port/model
 ;
-; Open a connection to a locally-running Ollama with the qwen3:8b model.
+; Open a connection to a locally-running Ollama with the bonsai-2:27b model.
 (Trigger
 	(SetValue (OllamaNode "my-llm") (Predicate "*-open-*")
-		(Item "ollama://localhost:11434/qwen3:8b")))
+		(Item "ollama://localhost:11434/bonsai-2:27b")))
 
 ; --------------------------------------------------------
 ; Send a prompt. This uses the /api/generate endpoint.
@@ -47,7 +47,7 @@
 ; A bare model name also works, defaulting to localhost:11434:
 ;
 ; (SetValue (Ollama "my-llm") (Predicate "*-open-*")
-;	 (Concept "qwen3:8b"))
+;	 (Concept "bonsai-2:27b"))
 
 ; --------------------------------------------------------
 ; Close the connection.
