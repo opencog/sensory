@@ -1,5 +1,7 @@
 Sensory Atomese
 ===============
+[![CircleCI](https://circleci.com/gh/opencog/sensory.svg?style=svg)](https://circleci.com/gh/opencog/sensory)
+
 This repo explores how perception and action within an external world
 might work with the [AtomSpace](https://github.com/opencog/atomspace).
 
