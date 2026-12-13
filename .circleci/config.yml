@@ -1,0 +1,88 @@
+version: 2.1
+
+jobs:
+  sensory:
+    docker:
+      - image: $CIRCLE_PROJECT_USERNAME/opencog-deps
+        user: root
+        environment:
+          CCACHE_DIR: /ws/ccache
+    working_directory: /ws/sensory
+    steps:
+      - attach_workspace:
+          at: /ws
+      - run:
+          name: Start restoring ccache
+          command: date +%d-%m-%Y > /tmp/date
+      - restore_cache:
+          keys:
+            - ccache-{{ checksum "/tmp/date" }}
+            - ccache-
+      - run:
+          name: Install CogUtil
+          command: |
+            git clone --depth 1 https://github.com/$CIRCLE_PROJECT_USERNAME/cogutil /ws/cogutil
+            mkdir -p /ws/cogutil/build
+            cd /ws/cogutil/build && cmake .. && make -j2 && make -j2 install
+            ldconfig
+      - run:
+          name: Checkout AtomSpace
+          command: git clone --depth 1 https://github.com/$CIRCLE_PROJECT_USERNAME/atomspace /ws/atomspace
+      - run:
+          name: Install AtomSpace
+          command: |
+            mkdir -p /ws/atomspace/build
+            cd /ws/atomspace/build && cmake .. && make -j2 && make -j2 install
+            ldconfig
+      - checkout
+      - run:
+          name: CMake Configure
+          command: mkdir build && cd build && cmake ..
+      - run:
+          name: Build
+          command: cd build && make -j2
+      - run:
+          name: Build tests
+          command: cd build && make -j2 tests
+      - run:
+          name: Run tests
+          command: cd build && make -j2 check ARGS=-j2
+      - run:
+          name: Print test log
+          command: cat build/tests/Testing/Temporary/LastTest.log
+          when: always
+      - run:
+          name: Install Sensory
+          command: cd build && make -j2 install && ldconfig
+      - persist_to_workspace:
+          root: /ws/
+          paths:
+            - sensory
+            - ccache
+
+  package: #Place holder
+    docker:
+      - image: $CIRCLE_PROJECT_USERNAME/opencog-deps
+        user: root
+    working_directory: /ws/sensory
+    steps:
+      - attach_workspace:
+          at: /ws/
+      - run:
+          name: Start storing ccache
+          command: date +%d-%m-%Y > /tmp/date
+      - save_cache:
+          key: ccache-{{ checksum "/tmp/date" }}
+          paths:
+            - /ws/ccache
+
+workflows:
+  build-test-package:
+    jobs:
+      - sensory
+      - package:
+          requires:
+            - sensory
+          filters:
+            branches:
+              only: master
