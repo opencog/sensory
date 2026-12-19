@@ -33,7 +33,7 @@
 
 using namespace opencog;
 
-UnixSocketNode::UnixSocketNode(Type t, const std::string&& url) :
+UnixSocketNode::UnixSocketNode(Type t, std::string&& url) :
 	TextStreamNode(t, std::move(url)),
 	_client_fd(-1),
 	_listen_fd(-1)
@@ -42,7 +42,7 @@ UnixSocketNode::UnixSocketNode(Type t, const std::string&& url) :
 		"Bad UnixSocketNode constructor!");
 }
 
-UnixSocketNode::UnixSocketNode(const std::string&& url) :
+UnixSocketNode::UnixSocketNode(std::string&& url) :
 	TextStreamNode(UNIX_SOCKET_NODE, std::move(url)),
 	_client_fd(-1),
 	_listen_fd(-1)

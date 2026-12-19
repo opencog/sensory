@@ -73,8 +73,8 @@ protected:
 	virtual std::string do_read(void) const;
 
 public:
-	UnixSocketNode(const std::string&&);
-	UnixSocketNode(Type t, const std::string&&);
+	UnixSocketNode(std::string&&);
+	UnixSocketNode(Type t, std::string&&);
 	virtual ~UnixSocketNode();
 
 	static Handle factory(const Handle&);

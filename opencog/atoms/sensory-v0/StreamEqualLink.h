@@ -44,7 +44,7 @@ protected:
 	bool compare(ValuePtr, ValuePtr);
 
 public:
-	StreamEqualLink(const HandleSeq&&, Type = STREAM_EQUAL_LINK);
+	StreamEqualLink(HandleSeq&&, Type = STREAM_EQUAL_LINK);
 	StreamEqualLink(const Handle&, const Handle&);
 
 	StreamEqualLink(const StreamEqualLink&) = delete;

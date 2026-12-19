@@ -80,8 +80,8 @@ protected:
 	virtual ValuePtr stream(void) const;
 
 public:
-	IRChatNode(const std::string&&);
-	IRChatNode(Type, const std::string&&);
+	IRChatNode(std::string&&);
+	IRChatNode(Type, std::string&&);
 	virtual ~IRChatNode();
 
 	static Handle factory(const Handle&);

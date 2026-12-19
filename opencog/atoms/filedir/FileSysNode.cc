@@ -55,14 +55,14 @@ using namespace opencog;
 /// There are half-a-dozen commands implemented, enough to
 /// make this stream semi-usable in a pseudo "real-world" app.
 
-FileSysNode::FileSysNode(const std::string&& url)
+FileSysNode::FileSysNode(std::string&& url)
 	: TextStreamNode(FILE_SYS_NODE, std::move(url)),
 	  _watcher()
 {
 	init(get_name());
 }
 
-FileSysNode::FileSysNode(Type t, const std::string&& url)
+FileSysNode::FileSysNode(Type t, std::string&& url)
 	: TextStreamNode(t, std::move(url)),
 	  _watcher()
 {

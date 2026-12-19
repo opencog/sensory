@@ -39,7 +39,7 @@
 
 using namespace opencog;
 
-IRChatNode::IRChatNode(Type t, const std::string&& str) :
+IRChatNode::IRChatNode(Type t, std::string&& str) :
 	TextStreamNode(t, std::move(str)),
 	_conn(nullptr)
 {
@@ -47,7 +47,7 @@ IRChatNode::IRChatNode(Type t, const std::string&& str) :
 		"Bad IRChatNode constructor!");
 }
 
-IRChatNode::IRChatNode(const std::string&& str) :
+IRChatNode::IRChatNode(std::string&& str) :
 	TextStreamNode(I_R_CHAT_NODE, std::move(str)),
 	_conn(nullptr)
 {

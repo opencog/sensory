@@ -59,8 +59,8 @@ protected:
 	virtual std::string do_read(void) const;
 
 public:
-	TerminalNode(const std::string&&);
-	TerminalNode(Type t, const std::string&&);
+	TerminalNode(std::string&&);
+	TerminalNode(Type t, std::string&&);
 	virtual ~TerminalNode();
 
 	static Handle factory(const Handle&);

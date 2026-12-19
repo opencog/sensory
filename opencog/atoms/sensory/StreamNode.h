@@ -48,7 +48,7 @@ protected:
 	// The type of the Items that the *-read-* method should return.
 	Type _item_type;
 
-	StreamNode(Type t, const std::string&&);
+	StreamNode(Type t, std::string&&);
 	virtual void open(const ValuePtr&);
 
 	// Derived classes to implement this.

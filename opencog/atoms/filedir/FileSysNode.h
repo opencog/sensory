@@ -58,8 +58,8 @@ protected:
 	virtual void do_write(const std::string&);
 
 public:
-	FileSysNode(const std::string&&);
-	FileSysNode(Type, const std::string&&);
+	FileSysNode(std::string&&);
+	FileSysNode(Type, std::string&&);
 	virtual ~FileSysNode();
 
 	static Handle factory(const Handle&);

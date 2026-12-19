@@ -50,7 +50,7 @@ class TextStreamNode
 protected:
 	ValuePtr string_to_type(std::string) const;
 
-	TextStreamNode(Type t, const std::string&&);
+	TextStreamNode(Type t, std::string&&);
 	virtual void open(const ValuePtr&);
 
 	virtual ValuePtr read(void) const;

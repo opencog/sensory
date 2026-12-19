@@ -34,7 +34,7 @@ using namespace opencog;
 
 // ====================================================================
 
-OllamaNode::OllamaNode(Type t, const std::string&& str) :
+OllamaNode::OllamaNode(Type t, std::string&& str) :
 	TextStreamNode(t, std::move(str)),
 	_loop(nullptr),
 	_port(11434)
@@ -44,7 +44,7 @@ OllamaNode::OllamaNode(Type t, const std::string&& str) :
 	addMessage("*-embedding-*");
 }
 
-OllamaNode::OllamaNode(const std::string&& str) :
+OllamaNode::OllamaNode(std::string&& str) :
 	TextStreamNode(OLLAMA_NODE, std::move(str)),
 	_loop(nullptr),
 	_port(11434)

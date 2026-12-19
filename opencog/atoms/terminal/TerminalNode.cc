@@ -45,14 +45,14 @@ using namespace opencog;
 // Terminal I/O using posix_openpt(), ptsname(), grantpt(), and unlockpt()
 // ttyname() pts(4), pty(7)
 
-TerminalNode::TerminalNode(const std::string&& str) :
+TerminalNode::TerminalNode(std::string&& str) :
 	TextStreamNode(TERMINAL_NODE, std::move(str)),
 	_fh(nullptr),
 	_xterm_pid(0)
 {
 }
 
-TerminalNode::TerminalNode(Type t, const std::string&& str) :
+TerminalNode::TerminalNode(Type t, std::string&& str) :
 	TextStreamNode(t, std::move(str)),
 	_fh(nullptr),
 	_xterm_pid(0)

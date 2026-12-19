@@ -36,7 +36,7 @@
 
 using namespace opencog;
 
-TextStreamNode::TextStreamNode(Type t, const std::string&& url)
+TextStreamNode::TextStreamNode(Type t, std::string&& url)
 	: StreamNode(t, std::move(url))
 {
 	OC_ASSERT(nameserver().isA(_type, STREAM_NODE),

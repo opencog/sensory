@@ -44,7 +44,7 @@ class SensoryNode : public ObjectCRTP<SensoryNode>
 	friend class ObjectCRTP<SensoryNode>;
 
 protected:
-	SensoryNode(Type, const std::string&&);
+	SensoryNode(Type, std::string&&);
 
 	static constexpr const char* _messages[] = {
 		"*-open-*",

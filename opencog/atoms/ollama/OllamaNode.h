@@ -80,8 +80,8 @@ protected:
 	virtual ValuePtr stream(void) const;
 
 public:
-	OllamaNode(const std::string&&);
-	OllamaNode(Type, const std::string&&);
+	OllamaNode(std::string&&);
+	OllamaNode(Type, std::string&&);
 	virtual ~OllamaNode();
 
 	virtual void setValue(const Handle& key, const ValuePtr& value);

@@ -38,7 +38,7 @@
 
 using namespace opencog;
 
-StreamNode::StreamNode(Type t, const std::string&& url)
+StreamNode::StreamNode(Type t, std::string&& url)
 	: SensoryNode(t, std::move(url))
 {
 	OC_ASSERT(nameserver().isA(_type, SENSORY_NODE),

@@ -35,7 +35,7 @@ using namespace opencog;
 
 template class ObjectCRTP<SensoryNode>;
 
-SensoryNode::SensoryNode(Type t, const std::string&& uri) :
+SensoryNode::SensoryNode(Type t, std::string&& uri) :
 	ObjectCRTP<SensoryNode>(t, std::move(uri))
 {
 	if (not nameserver().isA(t, SENSORY_NODE))

@@ -34,7 +34,7 @@
 
 using namespace opencog;
 
-TcpSocketNode::TcpSocketNode(Type t, const std::string&& url) :
+TcpSocketNode::TcpSocketNode(Type t, std::string&& url) :
 	TextStreamNode(t, std::move(url)),
 	_client_fd(-1),
 	_listen_fd(-1),
@@ -44,7 +44,7 @@ TcpSocketNode::TcpSocketNode(Type t, const std::string&& url) :
 		"Bad TcpSocketNode constructor!");
 }
 
-TcpSocketNode::TcpSocketNode(const std::string&& url) :
+TcpSocketNode::TcpSocketNode(std::string&& url) :
 	TextStreamNode(TCP_SOCKET_NODE, std::move(url)),
 	_client_fd(-1),
 	_listen_fd(-1),

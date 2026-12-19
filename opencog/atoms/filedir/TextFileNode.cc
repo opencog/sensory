@@ -35,7 +35,7 @@
 
 using namespace opencog;
 
-TextFileNode::TextFileNode(Type t, const std::string&& url) :
+TextFileNode::TextFileNode(Type t, std::string&& url) :
 	TextStreamNode(t, std::move(url)),
 	_fh(nullptr),
 	_tail_mode(false),
@@ -45,7 +45,7 @@ TextFileNode::TextFileNode(Type t, const std::string&& url) :
 		"Bad TextFileNode constructor!");
 }
 
-TextFileNode::TextFileNode(const std::string&& url) :
+TextFileNode::TextFileNode(std::string&& url) :
 	TextStreamNode(TEXT_FILE_NODE, std::move(url)),
 	_fh(nullptr),
 	_tail_mode(false),

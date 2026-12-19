@@ -30,7 +30,7 @@
 
 using namespace opencog;
 
-StreamEqualLink::StreamEqualLink(const HandleSeq&& oset, Type t)
+StreamEqualLink::StreamEqualLink(HandleSeq&& oset, Type t)
 	: UnorderedLink(std::move(oset), t)
 {
 	if (not nameserver().isA(t, STREAM_EQUAL_LINK))

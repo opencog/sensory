@@ -70,8 +70,8 @@ protected:
 	virtual std::string do_read(void) const;
 
 public:
-	TextFileNode(const std::string&&);
-	TextFileNode(Type t, const std::string&&);
+	TextFileNode(std::string&&);
+	TextFileNode(Type t, std::string&&);
 	virtual ~TextFileNode();
 
 	static Handle factory(const Handle&);
